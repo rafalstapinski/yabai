@@ -92,6 +92,7 @@
 #include "application.c"
 #include "display_manager.c"
 #include "space_manager.c"
+#include "window_manager_validate.c"
 #include "window_manager.c"
 #include "window_manager_refresh.c"
 #include "mouse_handler.c"
