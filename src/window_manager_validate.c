@@ -17,6 +17,16 @@ static void window_manager_validate_windows_on_space(struct window_manager *wm, 
             struct window *window = window_manager_find_window(wm, view_window_list[i]);
             if (!window) continue;
 
+            // The visible-window list can temporarily omit a window exiting
+            // native fullscreen even after it has rejoined this user space.
+            // Absence from that list alone is not evidence of lost membership.
+            // Preserve the existing node (and split) while the window remains
+            // eligible and belongs here; hidden/minimized/fullscreen or moved
+            // windows must still be removed.
+            if (!window_check_flag(window, WINDOW_FULLSCREEN) &&
+                window_manager_should_manage_window(window) &&
+                window_space(window->id) == view->sid) continue;
+
             // Batch tree modifications; the caller flushes the final layout.
             view_remove_window_node(view, window);
             window_manager_adjust_layer(window, LAYER_NORMAL);
