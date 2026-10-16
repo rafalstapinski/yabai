@@ -93,5 +93,6 @@
 #include "display_manager.c"
 #include "space_manager.c"
 #include "window_manager.c"
+#include "window_manager_refresh.c"
 #include "mouse_handler.c"
 #include "yabai.c"
